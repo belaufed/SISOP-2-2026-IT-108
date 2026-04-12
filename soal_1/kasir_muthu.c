@@ -19,6 +19,7 @@ int main() {
         exit(EXIT_FAILURE);
     }
     wait(&status);
+    if (!WIFEXITED(status) || WEXITSTATUS(status) != 0) gagal();
 
     child = fork();
     if (child < 0) gagal();
@@ -27,6 +28,7 @@ int main() {
         exit(EXIT_FAILURE);
     }
     wait(&status);
+    if (!WIFEXITED(status) || WEXITSTATUS(status) != 0) gagal();
 
     child = fork();
     if (child < 0) gagal();
@@ -37,6 +39,7 @@ int main() {
         exit(EXIT_FAILURE);
     }
     wait(&status);
+    if (!WIFEXITED(status) || WEXITSTATUS(status) != 0) gagal();
 
     child = fork();
     if (child < 0) gagal();
@@ -45,6 +48,7 @@ int main() {
         exit(EXIT_FAILURE);
     }
     wait(&status);
+    if (!WIFEXITED(status) || WEXITSTATUS(status) !=0) gagal();
 
     printf("[INFO] Fuhh, selamat! Data berhasil diamankan.\n");
     return 0;

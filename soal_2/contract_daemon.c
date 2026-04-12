@@ -7,7 +7,7 @@
 #include <signal.h>
 
 int jalan = 1;
-char isi_asli[] = "A promise to keep going, even when unseen.”\n";
+char isi_asli[] = "\"A promise to keep going, even when unseen.\"\n";
 
 void stop_daemon(int sig) {
     FILE *log = fopen("work.log", "a");
@@ -55,11 +55,11 @@ void tulis_log_status() {
     if (log == NULL) return;
 
     if (r == 0) {
-        fprintf(log, "still working… [awake]\n");
+        fprintf(log, "still working... [awake]\n");
     } else if (r == 1) {
-        fprintf(log, "still working… [drifting]\n");
+        fprintf(log, "still working... [drifting]\n");
     } else {
-        fprintf(log, "still working… [numbness]\n");
+        fprintf(log, "still working... [numbness]\n");
     }
 
     fclose(log);
@@ -71,10 +71,16 @@ int file_ada(const char *nama) {
 
 void cek_contract() {
     FILE *f;
+    FILE *log;
     char baris1[256];
     char baris2[256];
 
     if (!file_ada("contract.txt")) {
+        log = fopen("work.log", "a");
+        if (log != NULL) {
+            fprintf(log, "contract violated.\n");
+            fclose(log);
+        }
         sleep(1);
         bikin_contract_restore();
         return;
@@ -85,18 +91,30 @@ void cek_contract() {
 
     if (fgets(baris1, sizeof(baris1), f) == NULL) {
         fclose(f);
+        log = fopen("work.log", "a");
+        if (log != NULL) {
+            fprintf(log, "contract violated.\n");
+            fclose(log);
+        }
+        bikin_contract_restore();
         return;
     }
 
     if (fgets(baris2, sizeof(baris2), f) == NULL) {
         fclose(f);
+        log = fopen("work.log", "a");
+        if (log != NULL) {
+            fprintf(log, "contract violated.\n");
+            fclose(log);
+        }
+        bikin_contract_restore();
         return;
     }
 
     fclose(f);
 
     if (strcmp(baris1, isi_asli) != 0) {
-        FILE *log = fopen("work.log", "a");
+        log = fopen("work.log", "a");
         if (log != NULL) {
             fprintf(log, "contract violated.\n");
             fclose(log);
